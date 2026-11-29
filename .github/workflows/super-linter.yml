@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # Full git history is needed to get a proper list of changed files
           fetch-depth: 0
@@ -51,7 +51,7 @@ jobs:
 
       - name: Commit and push linting fixes
         if: github.event_name == 'pull_request' && github.ref_name != github.event.repository.default_branch
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5
         with:
           commit_message: "style: Auto-Format code with Super-Linter"
           branch: ${{ github.head_ref || github.ref_name }} # Pushes to the branch that triggered the workflow
